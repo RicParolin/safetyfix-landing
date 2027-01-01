@@ -1,45 +1,111 @@
-# Site SafetyFix
+<p align="center">
+  <a href="https://ricparolin.github.io/safetyfix-landing/">
+    <img src="docs/capa.webp" alt="Site da SafetyFix aberto no computador e no celular" width="100%">
+  </a>
+</p>
 
-Landing page e catálogo 2027 da SafetyFix: vidros automotivos, insumos e ferramentas para autovidros.
-HTML, CSS e JavaScript puros, sem instalação nem build.
+<h1 align="center">SafetyFix</h1>
 
-## Arquivos
+<p align="center">
+  Landing page e catálogo online de uma loja de vidros automotivos,<br>
+  feitos para transformar a visita em pedido no WhatsApp.
+</p>
 
+<p align="center">
+  <a href="https://ricparolin.github.io/safetyfix-landing/"><img src="docs/botao-site.svg" alt="Ver o site no ar" height="48"></a>
+  &nbsp;
+  <a href="https://ricparolin.github.io/safetyfix-landing/catalogo/"><img src="docs/botao-catalogo.svg" alt="Abrir o catálogo" height="48"></a>
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/HTML5-e4483b?style=flat-square&logo=html5&logoColor=white" alt="HTML5">
+  <img src="https://img.shields.io/badge/CSS3-123f5e?style=flat-square&logo=css&logoColor=white" alt="CSS3">
+  <img src="https://img.shields.io/badge/JavaScript-5fd6ac?style=flat-square&logo=javascript&logoColor=04121f" alt="JavaScript">
+  <img src="https://img.shields.io/badge/GitHub_Pages-0f8a66?style=flat-square&logo=github&logoColor=white" alt="GitHub Pages">
+</p>
+
+## O problema
+
+Quem troca para-brisa compra por código, com pressa e pelo WhatsApp. O pedido costuma chegar
+incompleto: falta o código da cola, a versão do carro, se o vidro tem câmera ou não.
+
+O site organiza isso antes da conversa começar. O cliente escolhe os produtos, e a mensagem
+chega pronta para o vendedor:
+
+```text
+Olá! Montei um kit de troca de para-brisa e quero cotar:
+• VENT005 - Ventosa de alumínio
+• ADES002 - PU sachê
 ```
-index.html          textos e estrutura da página
-css/style.css       cores, tamanhos, responsividade e animações
-js/script.js        WhatsApp, cordão de PU, kit, formulário e menu
-img/                logo, ícone, fotos dos produtos e imagem de compartilhamento
-catalogo/           catálogo online e PDF para baixar
+
+## Por dentro do site
+
+### Monte seu kit
+
+Os produtos seguem a ordem real do serviço: remover, movimentar, preparar, colar e finalizar.
+A seleção fica salva no navegador, então dá para sair e voltar sem perder a lista.
+
+<img src="docs/kit.webp" alt="Seção Monte seu kit com quatro produtos selecionados" width="100%">
+
+### Catálogo com 75 códigos
+
+Busca por nome ou código, que ignora acentos, e filtro por categoria. Cada produto pode ir para a
+lista do pedido ou direto para o WhatsApp. Também há uma versão em PDF para baixar.
+
+<img src="docs/catalogo.webp" alt="Catálogo filtrado pela palavra ventosa" width="100%">
+
+### No celular
+
+<img src="docs/celular.webp" alt="Página inicial, kit e catálogo em telas de celular" width="100%">
+
+### O para-brisa da abertura
+
+O vidro é um SVG, e o cordão de cola é desenhado em volta dele como na oficina. No computador a
+animação roda sozinha; no celular, acompanha a rolagem. Clique no vidro para ver de novo.
+
+## Decisões técnicas
+
+| Escolha | Motivo |
+| :-- | :-- |
+| **Sem framework e sem build** | São duas páginas de conteúdo. Qualquer pessoa abre o `index.html` e edita. |
+| **Pedido pelo WhatsApp, sem back-end** | É onde a loja já vende. Não há servidor para manter nem dados de cliente para guardar. |
+| **Produtos do kit em um só bloco** | Para incluir um item, basta uma linha no `CONFIG` e uma foto com o nome do código. |
+| **`localStorage` com proteção de erro** | Se o navegador bloquear o armazenamento, o site continua funcionando. |
+| **`IntersectionObserver` no botão flutuante** | O botão some quando já existe outro de WhatsApp na tela. |
+| **Acessibilidade** | Foco visível, atalho para o conteúdo, menu que fecha com Esc e respeito a `prefers-reduced-motion`. |
+
+## Cores
+
+As cores ficam em variáveis no começo do `css/style.css`. Títulos em Montserrat, textos em Open Sans.
+
+<img src="docs/paleta.svg" alt="Paleta: noite, azul, verde, menta, coral e gelo" width="100%">
+
+## Rodar no computador
+
+```bash
+git clone https://github.com/RicParolin/safetyfix-landing.git
+cd safetyfix-landing
 ```
 
-Para ver no computador, baixe a pasta e abra o `index.html`.
+Abra o `index.html` no navegador. Não precisa instalar nada.
 
-## Mudanças mais comuns
+```text
+index.html      página principal
+css/            estilos, divididos em seções numeradas
+js/             kit, formulário, menu e animação do para-brisa
+catalogo/       catálogo online e PDF
+img/            fotos dos produtos e logo
+docs/           imagens deste README e guia de manutenção
+```
 
-**Trocar o WhatsApp**
-1. Em `js/script.js`, altere `CONFIG.whatsapp` (só números, com 55 e DDD) e `CONFIG.numeroVisivel`.
-2. No `index.html`, use "Substituir tudo" para trocar `5511992816857` e `(11) 99281-6857`.
-3. O catálogo (`catalogo/index.html`, `catalogo/catalogo.js` e o PDF) tem o número próprio: troque lá também.
+Para trocar telefone, textos ou produtos, veja o [guia de manutenção](docs/MANUTENCAO.md).
 
-**Trocar um texto:** procure a frase no `index.html`. Cada seção tem um comentário com o nome.
+---
 
-**Mudar a mensagem de um botão:** edite o `data-wa="..."` do botão.
+<p align="center">
+  <b>Ricardo Parolin</b><br>
+  <a href="https://www.linkedin.com/in/ricardo-parolin/">LinkedIn</a> ·
+  <a href="https://github.com/RicParolin">GitHub</a>
+</p>
 
-**Trocar as cores:** altere o bloco `:root` no começo do `css/style.css`.
-
-**Incluir um item no "Monte seu kit"**
-1. Salve a foto em `img/` com o nome do código, por exemplo `img/ADES005.webp`.
-2. Em `js/script.js`, dentro da etapa certa, adicione `['ADES005', 'Nome do produto']`.
-
-**Incluir uma pergunta:** no `index.html`, copie um bloco `<div class="faq__item">` inteiro,
-tire a palavra `aberto`, troque a pergunta e a resposta e deixe `aria-expanded="false"`.
-
-## Antes de ir para o domínio próprio
-
-- [ ] Apagar a linha `<meta name="robots" content="noindex">` em `index.html` e em `catalogo/index.html`.
-      Enquanto ela existir, o Google não mostra o site.
-- [ ] Trocar o endereço em `og:url` e `og:image` no começo do `index.html`.
-- [ ] Cadastrar o domínio em **Settings > Pages > Custom domain** e apontar o DNS.
-- [ ] Confirmar as condições comerciais de 2027 (pedido mínimo, pagamento e prazos).
-- [ ] Instalar a medição de visitas e cliques (Google Analytics ou Pixel da Meta).
+<p align="center"><sub>Marca, logo e fotos dos produtos pertencem à SafetyFix.</sub></p>
