@@ -20,7 +20,7 @@
 <p align="center">
   <img src="https://img.shields.io/badge/HTML5-e4483b?style=flat-square&logo=html5&logoColor=white" alt="HTML5">
   <img src="https://img.shields.io/badge/CSS3-123f5e?style=flat-square&logo=css&logoColor=white" alt="CSS3">
-  <img src="https://img.shields.io/badge/JavaScript-5fd6ac?style=flat-square&logo=javascript&logoColor=04121f" alt="JavaScript">
+  <img src="https://img.shields.io/badge/JavaScript-062a42?style=flat-square&logo=javascript&logoColor=5fd6ac" alt="JavaScript">
   <img src="https://img.shields.io/badge/GitHub_Pages-0f8a66?style=flat-square&logo=github&logoColor=white" alt="GitHub Pages">
 </p>
 
