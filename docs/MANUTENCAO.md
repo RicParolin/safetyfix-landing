@@ -10,6 +10,7 @@ index.html          textos e estrutura da página
 css/style.css       cores, tamanhos, responsividade e animações
 js/script.js        WhatsApp, cordão de PU, kit, formulário e menu
 img/                logo, ícone, fotos dos produtos e imagem de compartilhamento
+img/vidros/         fotos da vitrine de vidros
 catalogo/           catálogo online e PDF para baixar
 ```
 
@@ -27,6 +28,11 @@ Para ver no computador, baixe a pasta e abra o `index.html`.
 **Mudar a mensagem de um botão:** edite o `data-wa="..."` do botão.
 
 **Trocar as cores:** altere o bloco `:root` no começo do `css/style.css`.
+
+**Incluir um vidro na vitrine**
+1. Salve a foto recortada (fundo transparente) em `img/vidros/`, por exemplo `img/vidros/bmw-x5.webp`.
+2. Em `js/script.js`, em `CONFIG.vidros`, copie uma linha e troque os dados.
+   `grupo` é `'raro'` ou `'vendido'`; `tipo` é `'parabrisa'` ou `'vigia'`.
 
 **Incluir um item no "Monte seu kit"**
 1. Salve a foto em `img/` com o nome do código, por exemplo `img/ADES005.webp`.

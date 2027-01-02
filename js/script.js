@@ -8,10 +8,11 @@
     4. Cabeçalho, menu e barra de progresso
     5. Para-brisa: aplicação do cordão de PU
     6. Monte seu kit
-    7. Formulário de cotação de vidro
-    8. Perguntas frequentes
-    9. Botão flutuante do WhatsApp
-   10. Efeitos de mouse
+    7. Vitrine de vidros
+    8. Formulário de cotação de vidro
+    9. Perguntas frequentes
+   10. Botão flutuante do WhatsApp
+   11. Efeitos de mouse
    ===================================================================== */
 
 (function () {
@@ -23,6 +24,28 @@
     whatsapp: '5511992816857',
     // Como o número aparece escrito na página
     numeroVisivel: '(11) 99281-6857',
+
+    // Vitrine de vidros.
+    // Para incluir um vidro: foto em img/vidros/<arquivo>.webp e uma linha aqui.
+    // grupo: 'raro' ou 'vendido' · tipo: 'parabrisa' ou 'vigia' · anos: opcional
+    vidros: [
+      { arquivo: 'ferrari-purosangue', marca: 'Ferrari', modelo: 'Purosangue', tipo: 'parabrisa', grupo: 'raro' },
+      { arquivo: 'porsche-taycan', marca: 'Porsche', modelo: 'Taycan Cross Turismo', tipo: 'vigia', grupo: 'raro' },
+      { arquivo: 'mercedes-gt63', marca: 'Mercedes-Benz', modelo: 'GT63 AMG', tipo: 'parabrisa', grupo: 'raro' },
+      { arquivo: 'porsche-cayenne', marca: 'Porsche', modelo: 'Cayenne', tipo: 'vigia', grupo: 'raro' },
+      { arquivo: 'lexus-rz', marca: 'Lexus', modelo: 'RZ 500e', tipo: 'parabrisa', grupo: 'raro' },
+      { arquivo: 'toyota-gr-yaris', marca: 'Toyota', modelo: 'GR Yaris', tipo: 'parabrisa', grupo: 'raro' },
+      { arquivo: 'denza-b5', marca: 'Denza', modelo: 'B5', tipo: 'vigia', grupo: 'raro' },
+      { arquivo: 'haval-h9', marca: 'GWM', modelo: 'Haval H9', tipo: 'parabrisa', grupo: 'raro' },
+
+      { arquivo: 'jeep-compass', marca: 'Jeep', modelo: 'Compass', tipo: 'vigia', grupo: 'vendido' },
+      { arquivo: 't-cross', marca: 'Volkswagen', modelo: 'T-Cross', tipo: 'vigia', grupo: 'vendido' },
+      { arquivo: 'byd-song-pro', marca: 'BYD', modelo: 'Song Pro', tipo: 'vigia', grupo: 'vendido' },
+      { arquivo: 'haval-h6', marca: 'GWM', modelo: 'Haval H6', tipo: 'vigia', grupo: 'vendido' },
+      { arquivo: 'tiggo-7-pro', marca: 'Caoa Chery', modelo: 'Tiggo 7 Pro', tipo: 'vigia', grupo: 'vendido', anos: '2021 a 2026' },
+      { arquivo: 'audi-q5', marca: 'Audi', modelo: 'Q5 / SQ5', tipo: 'vigia', grupo: 'vendido', anos: '2018 a 2026' },
+      { arquivo: 'haval-h7', marca: 'GWM', modelo: 'Haval H7', tipo: 'parabrisa', grupo: 'vendido' }
+    ],
 
     // Etapas do "Monte seu kit".
     // Para incluir um item: ['CÓDIGO', 'Nome'] e a foto em img/CÓDIGO.webp
@@ -326,7 +349,72 @@
 
   atualizarKit();
 
-  /* 7. Formulário de cotação de vidro ------------------------------- */
+  /* 7. Vitrine de vidros -------------------------------------------- */
+  const miniaturas = $('#miniaturas');
+  const fotoVidro = $('#vidroFoto');
+  const TIPOS = {
+    parabrisa: { rotulo: 'Para-brisa', pedido: 'o para-brisa original' },
+    vigia: { rotulo: 'Vidro vigia (traseiro)', pedido: 'o vidro vigia original' }
+  };
+
+  function linkDoVidro(vidro) {
+    const cotar = $('#vidroCotar');
+    cotar.href = linkWhatsApp(
+      'Olá! Quero cotar ' + TIPOS[vidro.tipo].pedido + ': ' + vidro.marca + ' ' + vidro.modelo +
+      '.\nAno e chassi do carro: '
+    );
+    abrirEmNovaAba(cotar);
+  }
+
+  // coloca o vidro escolhido em destaque
+  function mostrarVidro(vidro) {
+    const nome = vidro.marca + ' ' + vidro.modelo;
+    fotoVidro.src = 'img/vidros/' + vidro.arquivo + '.webp';
+    fotoVidro.alt = TIPOS[vidro.tipo].rotulo + ' ' + nome;
+    fotoVidro.classList.remove('entrando');
+    void fotoVidro.offsetWidth; // reinicia a animação
+    fotoVidro.classList.add('entrando');
+    $('#vidroTipo').textContent = TIPOS[vidro.tipo].rotulo;
+    $('#vidroNome').textContent = nome;
+    $('#vidroAnos').textContent = vidro.anos || '';
+    linkDoVidro(vidro);
+    $$('.mini').forEach((botao) => {
+      botao.setAttribute('aria-pressed', String(botao.dataset.arquivo === vidro.arquivo));
+    });
+  }
+
+  function montarMiniaturas(grupo) {
+    miniaturas.textContent = '';
+    CONFIG.vidros.filter((vidro) => vidro.grupo === grupo).forEach((vidro) => {
+      const botao = document.createElement('button');
+      botao.type = 'button';
+      botao.className = 'mini';
+      botao.dataset.arquivo = vidro.arquivo;
+      botao.setAttribute('aria-pressed', 'false');
+      botao.innerHTML =
+        '<img src="img/vidros/' + vidro.arquivo + '.webp" alt="" width="120" height="56" loading="lazy">' +
+        '<span translate="no">' + vidro.marca + '</span>' +
+        '<b translate="no">' + vidro.modelo + '</b>';
+      botao.addEventListener('click', () => mostrarVidro(vidro));
+      miniaturas.appendChild(botao);
+    });
+    miniaturas.scrollLeft = 0;
+  }
+
+  $$('.abas button').forEach((aba) => {
+    aba.addEventListener('click', () => {
+      $$('.abas button').forEach((outra) => outra.setAttribute('aria-pressed', String(outra === aba)));
+      montarMiniaturas(aba.dataset.grupo);
+      mostrarVidro(CONFIG.vidros.find((vidro) => vidro.grupo === aba.dataset.grupo));
+    });
+  });
+
+  // estado inicial (sem animação, o primeiro já está no HTML)
+  montarMiniaturas('raro');
+  miniaturas.firstElementChild.setAttribute('aria-pressed', 'true');
+  linkDoVidro(CONFIG.vidros[0]);
+
+  /* 8. Formulário de cotação de vidro ------------------------------- */
   const formulario = $('#formVidro');
   const campos = ['v-modelo', 'v-chassi', 'v-camera'];
   const salvo = ler('sf-vidro', {});
@@ -357,7 +445,7 @@
     else window.location.href = endereco; // navegador bloqueou a nova aba
   });
 
-  /* 8. Perguntas frequentes ----------------------------------------- */
+  /* 9. Perguntas frequentes ----------------------------------------- */
   $$('.faq__item button').forEach((botao) => {
     botao.addEventListener('click', () => {
       const item = botao.closest('.faq__item');
@@ -367,7 +455,7 @@
     });
   });
 
-  /* 9. Botão flutuante do WhatsApp ---------------------------------- */
+  /* 10. Botão flutuante do WhatsApp ---------------------------------- */
   // Some quando já existe um botão de WhatsApp (ou o formulário) na tela
   const flutuante = $('#flutuante');
 
@@ -381,14 +469,14 @@
       flutuante.classList.toggle('oculto', aVista.size > 0);
     }, { rootMargin: '-72px 0px 0px 0px' }); // ignora o que está atrás do cabeçalho
 
-    ['.hero__botoes', '#formVidro', '#kit', '.final', '.rodape'].forEach((seletor) => {
+    ['.hero__botoes', '#showroom', '#formVidro', '#kit', '.final', '.rodape'].forEach((seletor) => {
       observador.observe($(seletor));
     });
   } else {
     flutuante.classList.remove('oculto');
   }
 
-  /* 10. Efeitos de mouse (só em computador) ------------------------- */
+  /* 11. Efeitos de mouse (só em computador) ------------------------- */
   if (!semMovimento && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
     // peças do topo acompanham o mouse em profundidades diferentes
     const pecas = $$('.peca');

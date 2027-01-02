@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>SafetyFix | Vidros automotivos, adesivo PU e ferramentas para autovidros</title>
-  <meta name="description" content="Insumos e ferramentas para autovidros e vidros para carros de alto padrão. Sem pedido mínimo, envio para todo o Brasil. Peça sua cotação pelo WhatsApp (11) 99281-6857.">
+  <title>SafetyFix | Vidros originais, adesivo PU e ferramentas para autovidros</title>
+  <meta name="description" content="Vidros automotivos 100% originais para carros de alto padrão, insumos e ferramentas para autovidros. Envio para todo o Brasil. Cotação pelo WhatsApp (11) 99281-6857.">
   <meta name="theme-color" content="#04121f">
 
   <!-- REVISÃO: impede o Google de listar a versão de teste.
@@ -16,7 +16,7 @@
   <meta property="og:type" content="website">
   <meta property="og:locale" content="pt_BR">
   <meta property="og:title" content="SafetyFix | Vidro, cola e ferramenta num pedido só">
-  <meta property="og:description" content="Insumos e ferramentas para autovidros. Sem pedido mínimo e com envio para todo o Brasil.">
+  <meta property="og:description" content="Vidros 100% originais, insumos e ferramentas para autovidros. Envio para todo o Brasil.">
   <meta property="og:url" content="https://ricparolin.github.io/safetyfix-landing/">
   <meta property="og:image" content="https://ricparolin.github.io/safetyfix-landing/img/compartilhar.jpg">
   <meta property="og:image:width" content="1200">
@@ -57,9 +57,9 @@
       </a>
 
       <nav class="menu" id="menu" aria-label="Menu principal">
+        <a href="#vidros">Vidros</a>
         <a href="#produtos">Produtos</a>
         <a href="#catalogo">Catálogo</a>
-        <a href="#vidros">Vidros</a>
         <a href="#kit">Monte seu kit</a>
         <a href="#como-comprar">Como comprar</a>
         <a href="#duvidas">Dúvidas</a>
@@ -91,7 +91,7 @@
             <span class="entra destaque" style="--i:2">Um pedido só.</span>
           </h1>
           <p class="hero__resumo entra" style="--i:3">
-            Insumos e ferramentas para autovidros, e vidros para carros de alto padrão.
+            <a href="#vidros">Vidros originais</a> para carros de alto padrão, mais insumos e ferramentas para autovidros.
             Mande o código ou o modelo do carro e receba o orçamento no WhatsApp.
           </p>
           <div class="hero__botoes entra" style="--i:4">
@@ -104,6 +104,7 @@
             </a>
           </div>
           <ul class="garantias entra" style="--i:5">
+            <li><svg class="icone" aria-hidden="true"><use href="#i-check"></use></svg> Vidros 100% originais</li>
             <li><svg class="icone" aria-hidden="true"><use href="#i-check"></use></svg> Sem pedido mínimo</li>
             <li><svg class="icone" aria-hidden="true"><use href="#i-check"></use></svg> Envio para todo o Brasil</li>
             <li><svg class="icone" aria-hidden="true"><use href="#i-check"></use></svg> Pix, cartão e boleto*</li>
@@ -181,6 +182,89 @@
             <dd>Adesivo, ventosa, lixa, fita e solvente na mesma mensagem, para o mesmo comercial.</dd>
           </div>
         </dl>
+      </div>
+    </section>
+
+    <!-- ===================== VITRINE DE VIDROS ===================== -->
+    <!-- A lista de vidros fica em js/script.js (CONFIG.vidros) e as fotos em img/vidros/ -->
+    <section class="secao secao--clara" id="vidros">
+      <div class="container">
+        <header class="titulo">
+          <h2>Vidros originais, dos raros aos mais vendidos.</h2>
+          <p>Para-brisas e vigias 100% originais, novos e com procedência garantida. Escolha o carro e peça no WhatsApp.</p>
+        </header>
+
+        <div class="showroom" id="showroom">
+          <div class="abas" role="group" aria-label="Filtrar vidros">
+            <button type="button" data-grupo="raro" aria-pressed="true">Raros e importados</button>
+            <button type="button" data-grupo="vendido" aria-pressed="false">Mais vendidos</button>
+          </div>
+
+          <div class="palco">
+            <div class="palco__foto">
+              <img id="vidroFoto" src="img/vidros/ferrari-purosangue.webp" alt="Para-brisa Ferrari Purosangue" width="626" height="452" loading="lazy">
+            </div>
+            <div class="palco__info" aria-live="polite">
+              <span class="palco__tipo" id="vidroTipo">Para-brisa</span>
+              <h3 id="vidroNome" translate="no">Ferrari Purosangue</h3>
+              <p class="palco__anos" id="vidroAnos"></p>
+              <ul class="selos">
+                <li><svg class="icone" aria-hidden="true"><use href="#i-check"></use></svg> Original</li>
+                <li><svg class="icone" aria-hidden="true"><use href="#i-check"></use></svg> Novo</li>
+                <li><svg class="icone" aria-hidden="true"><use href="#i-check"></use></svg> Procedência garantida</li>
+              </ul>
+              <a class="btn btn--verde btn--grande" id="vidroCotar" href="https://wa.me/5511992816857">
+                <svg class="icone" aria-hidden="true"><use href="#i-whats"></use></svg> Cotar este vidro
+              </a>
+            </div>
+          </div>
+
+          <div class="miniaturas" id="miniaturas" role="group" aria-label="Escolha o carro"></div>
+          <noscript><p class="nota">Para ver todos os modelos, ative o JavaScript ou <a href="https://wa.me/5511992816857">chame no WhatsApp</a>.</p></noscript>
+        </div>
+
+        <p class="chamada">Não achou o seu carro? <a href="#cotar-vidro">Envie o modelo e o chassi</a>.</p>
+        <p class="nota">Imagens ilustrativas. Marcas e modelos citados pertencem aos respectivos fabricantes.</p>
+      </div>
+    </section>
+
+    <!-- ===================== COTAÇÃO DE VIDRO ===================== -->
+    <section class="secao secao--escura" id="cotar-vidro">
+      <div class="container vidros">
+        <div>
+          <header class="titulo titulo--esquerda">
+            <h2>O vidro certo começa no chassi.</h2>
+            <p>Versão, câmera e sensor mudam o para-brisa de um carro de alto padrão. Preencha o que souber e envie.</p>
+          </header>
+
+          <ol class="checagem">
+            <li><b>Modelo, ano e versão</b> do veículo.</li>
+            <li><b>Chassi</b>, para confirmar a configuração.</li>
+            <li><b>Foto do selo</b> no canto do vidro atual.</li>
+            <li><b>Foto da área do retrovisor</b>, onde ficam câmera e sensores.</li>
+          </ol>
+        </div>
+
+        <form class="formulario" id="formVidro">
+          <label for="v-modelo">Modelo, ano e versão</label>
+          <input id="v-modelo" name="modelo" type="text" autocomplete="off" enterkeyhint="next" placeholder="Ex.: sedã 2024, versão topo…">
+
+          <label for="v-chassi">Chassi (opcional)</label>
+          <input id="v-chassi" name="chassi" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" enterkeyhint="send" placeholder="17 caracteres…" maxlength="17">
+
+          <label for="v-camera">Tem câmera ou sensor no para-brisa?</label>
+          <select id="v-camera" name="camera">
+            <option>Não sei</option>
+            <option>Sim</option>
+            <option>Não</option>
+          </select>
+
+          <button class="btn btn--verde btn--grande" type="submit">
+            <svg class="icone" aria-hidden="true"><use href="#i-whats"></use></svg> Enviar para cotação
+          </button>
+          <small>Abre o WhatsApp com a mensagem pronta. As fotos você anexa na conversa. Vidro com câmera pode exigir calibração após a troca.</small>
+          <noscript><small><a href="https://wa.me/5511992816857">Chamar no WhatsApp (11) 99281-6857</a></small></noscript>
+        </form>
       </div>
     </section>
 
@@ -309,46 +393,6 @@
       </div>
     </section>
 
-    <!-- ===================== COTAÇÃO DE VIDRO ===================== -->
-    <section class="secao secao--escura" id="vidros">
-      <div class="container vidros">
-        <div>
-          <header class="titulo titulo--esquerda">
-            <h2>O vidro certo começa no chassi.</h2>
-            <p>Versão, câmera e sensor mudam o para-brisa de um carro de alto padrão. Preencha o que souber e envie.</p>
-          </header>
-
-          <ol class="checagem">
-            <li><b>Modelo, ano e versão</b> do veículo.</li>
-            <li><b>Chassi</b>, para confirmar a configuração.</li>
-            <li><b>Foto do selo</b> no canto do vidro atual.</li>
-            <li><b>Foto da área do retrovisor</b>, onde ficam câmera e sensores.</li>
-          </ol>
-        </div>
-
-        <form class="formulario" id="formVidro">
-          <label for="v-modelo">Modelo, ano e versão</label>
-          <input id="v-modelo" name="modelo" type="text" autocomplete="off" enterkeyhint="next" placeholder="Ex.: sedã 2024, versão topo…">
-
-          <label for="v-chassi">Chassi (opcional)</label>
-          <input id="v-chassi" name="chassi" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" enterkeyhint="send" placeholder="17 caracteres…" maxlength="17">
-
-          <label for="v-camera">Tem câmera ou sensor no para-brisa?</label>
-          <select id="v-camera" name="camera">
-            <option>Não sei</option>
-            <option>Sim</option>
-            <option>Não</option>
-          </select>
-
-          <button class="btn btn--verde btn--grande" type="submit">
-            <svg class="icone" aria-hidden="true"><use href="#i-whats"></use></svg> Enviar para cotação
-          </button>
-          <small>Abre o WhatsApp com a mensagem pronta. As fotos você anexa na conversa. Vidro com câmera pode exigir calibração após a troca.</small>
-          <noscript><small><a href="https://wa.me/5511992816857">Chamar no WhatsApp (11) 99281-6857</a></small></noscript>
-        </form>
-      </div>
-    </section>
-
     <!-- ===================== MONTE SEU KIT ===================== -->
     <section class="secao" id="kit">
       <div class="container">
@@ -429,6 +473,10 @@
           <div class="faq__item aberto">
             <h3><button type="button" aria-expanded="true">Tem pedido mínimo?</button></h3>
             <div class="faq__resposta"><div><p>Não. Você pede a quantidade que precisar.</p></div></div>
+          </div>
+          <div class="faq__item">
+            <h3><button type="button" aria-expanded="false">Os vidros são originais?</button></h3>
+            <div class="faq__resposta"><div><p>Sim. São vidros 100% originais, novos e com procedência garantida.</p></div></div>
           </div>
           <div class="faq__item">
             <h3><button type="button" aria-expanded="false">Quais são as formas de pagamento?</button></h3>

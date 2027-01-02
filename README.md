@@ -40,6 +40,11 @@ Olá! Montei um kit de troca de para-brisa e quero cotar:
 
 ## Por dentro do site
 
+### Vitrine de vidros
+
+Para-brisas e vigias separados entre raros e mais vendidos. O visitante escolhe o carro e a
+mensagem já sai com o modelo e o pedido de ano e chassi.
+
 ### Monte seu kit
 
 Os produtos seguem a ordem real do serviço: remover, movimentar, preparar, colar e finalizar.
